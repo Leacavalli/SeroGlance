@@ -42,6 +42,25 @@ Whether a file holds MFI, RAU or nMFI is read from its file name. Antigen names 
 
 **Which wells are plotted:** only test samples, by default. Wells named like `BLANK`, `1/400`, `S_1/400` or `EMPTY_H9`, and positive or negative control names, are treated as blanks, standards, empty wells or controls, following SerolyzeR's naming rules. If a file has a `sample_type` column, that column is used instead. Tick *Include standards, blanks, controls and empty wells* to plot every well.
 
+## Making the input files with SerolyzeR (R)
+
+If you start from the raw plate files exported by the Luminex instrument, [`serolyzer_for_seroglance.R`](serolyzer_for_seroglance.R) runs SerolyzeR on every plate in a folder and writes the files seroGlance reads. It works for any number of plates and any antigen panel that SerolyzeR can read (xPONENT or INTELLIFLEX exports), and does no cleaning: every acquired well and antigen is kept.
+
+1. Install SerolyzeR once: `install.packages("SerolyzeR")`.
+2. Put one data file per plate in a folder. The plate name is the file name without its extension.
+3. SerolyzeR has to recognise the blank and standard wells. If the plate files don't already name them the way it expects (`BLANK`, and `1/50`, `S_1/50`… with the dilution written as 1/x), add a layout file next to each plate, `<plate>_layout.csv` or `<plate>_layout.xlsx` (an 8 × 12 grid of well names), or set one `LAYOUT_FILE` for all plates.
+4. Set `INPUT_DIR` and `OUTPUT_DIR` at the top of the script (and `FORMAT` for INTELLIFLEX files), then run it.
+
+It writes, in `OUTPUT_DIR`:
+
+| File | Contents |
+|---|---|
+| `merged_MFI.csv`, `merged_RAU.csv`, `merged_nMFI.csv` | All plates in one table per value type, from `merge_plate_outputs()`. Drop these in the SerolyzeR box. |
+| `per_plate/<plate>_MFI.csv`, `_RAU.csv`, `_nMFI.csv` | One file per plate and value type, from `process_plate()`. |
+| `processing_log.csv` | Every SerolyzeR warning and error, by plate. A plate that cannot be read or processed is skipped and listed here; the others go on. |
+
+Settings at the top of the script cover the nMFI reference dilution (1/400 by default), blank adjustment of the per-plate files, SerolyzeR's high-dose hook check, and whether the merged tables keep every antigen (`"union"`, the default) or only those on every plate (`"intersection"`). Note that SerolyzeR always blank-adjusts the merged tables. The same script can be downloaded or copied from the page (About → Making these files with SerolyzeR).
+
 ## MFI, RAU and nMFI
 
 - **MFI (median fluorescence intensity):** the raw signal of each antigen's beads in a well, as read by the instrument. It is not corrected for differences between plates. SerolyzeR's merged tables are blank-adjusted: values below the plate's blank well are raised to the blank value.
@@ -86,7 +105,7 @@ All views can show MFI, RAU or nMFI, on a log or linear scale. On the log scale,
 
 ## Updating the site
 
-seroGlance is a single file, `index.html`; the logo, browser-tab icon and example-file downloads are built into it. To update the site, replace that file in this repository; GitHub Pages republishes it within a few minutes.
+seroGlance is a single file, `index.html`; the logo, browser-tab icon, example-file downloads and the R script are built into it. To update the site, replace that file in this repository; GitHub Pages republishes it within a few minutes. If you edit `serolyzer_for_seroglance.R`, paste the same text into the `<script type="text/plain" id="r-script">` block of `index.html` so the page offers the same version.
 
 ## Logo
 
