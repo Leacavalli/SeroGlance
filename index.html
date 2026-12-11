@@ -43,7 +43,7 @@
   --other: #8b929c;
   --logo-ag: #e08a2c; --logo-teth: #a8641c; --logo-ab: #1d3557; --logo-pe: #e0457b;
   --about-bg: #fde4e1; --about-ink: #b3261e; --about-line: #f3b2aa;
-  --save-bg: #16824a; --save-bg-hover: #0f6b3b;
+  --save-bg: #16824a; --save-bg-hover: #0f6b3b; --save-ink: #0f6b3b;
   --font-display: "IBM Plex Sans Condensed", "Arial Narrow", system-ui, sans-serif;
   --font-body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
@@ -61,7 +61,7 @@
     --c5: #d55181; --c6: #008300; --c7: #9085e9; --c8: #e66767; --other: #8a8981;
     --logo-ag: #f0a957; --logo-teth: #c98a3e; --logo-ab: #dbe7f6; --logo-pe: #f27aa6;
     --about-bg: #3a1f1d; --about-ink: #f6a69d; --about-line: #6e3530;
-    --save-bg: #1a8a4f; --save-bg-hover: #23a35f;
+    --save-bg: #1a8a4f; --save-bg-hover: #23a35f; --save-ink: #6fd39b;
     color-scheme: dark;
   }
 }
@@ -76,7 +76,7 @@
   --c5: #d55181; --c6: #008300; --c7: #9085e9; --c8: #e66767; --other: #8a8981;
     --logo-ag: #f0a957; --logo-teth: #c98a3e; --logo-ab: #dbe7f6; --logo-pe: #f27aa6;
     --about-bg: #3a1f1d; --about-ink: #f6a69d; --about-line: #6e3530;
-    --save-bg: #1a8a4f; --save-bg-hover: #23a35f;
+    --save-bg: #1a8a4f; --save-bg-hover: #23a35f; --save-ink: #6fd39b;
   color-scheme: dark;
 }
 
@@ -334,9 +334,12 @@ input[type="search"] { width: 180px; }
 .filter-levels .n { color: var(--muted); }
 .filter-hint { font-size: 12px; color: var(--muted); }
 .fold-note { display: flex; flex-direction: column; gap: 6px; }
-.save-fab {
+.save-dock {
   position: fixed; z-index: 15;
   right: max(18px, env(safe-area-inset-right, 0px)); bottom: max(18px, env(safe-area-inset-bottom, 0px));
+  display: flex; align-items: center; gap: 8px;
+}
+.save-fab {
   display: inline-flex; align-items: center; gap: 8px;
   background: var(--save-bg); color: #fff; border: 0; border-radius: 999px;
   padding: 11px 18px 11px 15px; font-weight: 600; font-size: 14px; cursor: pointer;
@@ -345,6 +348,8 @@ input[type="search"] { width: 180px; }
 .save-fab:hover { background: var(--save-bg-hover); }
 .save-fab:disabled { opacity: .5; cursor: default; }
 .save-fab:focus-visible { outline: 3px solid var(--save-bg-hover); outline-offset: 3px; }
+.save-fab.secondary { background: var(--surface); color: var(--save-ink); box-shadow: 0 0 0 1.5px var(--save-bg) inset, 0 6px 18px rgba(0, 0, 0, .14); }
+.save-fab.secondary:hover { background: color-mix(in srgb, var(--save-bg) 12%, var(--surface)); }
 .toast {
   position: fixed; z-index: 16;
   right: max(18px, env(safe-area-inset-right, 0px)); bottom: calc(max(18px, env(safe-area-inset-bottom, 0px)) + 56px);
@@ -434,6 +439,7 @@ tbody tr:hover { background: var(--accent-soft); }
   .about-head p { display: none; }
   .about-hint, .about-arrow { display: none; }
   .platemap, .rowmap { display: none; }
+  .save-fab { padding: 10px 14px 10px 12px; font-size: 13px; gap: 6px; }
   input[type="search"] { width: 100%; }
   .toolbar .field { flex: 1 1 140px; }
 }
@@ -756,16 +762,22 @@ tbody tr:hover { background: var(--accent-soft); }
   </section>
 </div>
 
+<div class="save-dock">
+<button class="save-fab secondary" id="save-page" type="button" title="Save one .html page with seroGlance, the data and the settings built in: anyone can open it in a browser, offline too, without loading any files">
+  <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M6 2h8l5 5v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M14 2v5h5M9.5 12.5 7.5 15l2 2.5M14.5 12.5l2 2.5-2 2.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  <span>Save as page</span>
+</button>
 <button class="save-fab" id="save-session" type="button" title="Save the loaded data, metadata and settings to one file you can reopen or share">
   <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M5 3h11l3 3v13a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M7 3v5h8V3M7 21v-7h10v7" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
   <span>Save session</span>
 </button>
+</div>
 <div class="toast" id="toast" role="status" hidden></div>
 <div class="tip" id="tip" hidden></div>
 <div class="overlay" id="overlay" hidden></div>
 
 <!-- The R script offered in About (also serolyzer_for_seroglance.R in the GitHub repository) -->
-<script type="text/plain" id="r-script"># =============================================================================
+<script type="text/plain" id="r-script" data-sg="r-script"># =============================================================================
 # serolyzer_for_seroglance.R
 #
 # Turns raw Luminex plate files into the SerolyzeR outputs that seroGlance
@@ -938,9 +950,12 @@ if (length(merged_files) > 0)
 if (any(log_df$level == "error")) print(log_df[log_df$level == "error", ], row.names = FALSE)
 </script>
 
-<script>
+<script data-sg="main">
 (() => {
 "use strict";
+// The page as it was served, before anything is drawn: "Save as page" writes a copy of it
+// with the session built in
+const PAGE_SOURCE = document.documentElement.outerHTML;
 
 /* ------------------------------------------------------------------ state */
 const KIND = { test: 0, standard: 1, blank: 2, control: 3, empty: 4 };
@@ -1397,6 +1412,42 @@ async function saveSession(btn) {
   } finally { label.textContent = old; btn.disabled = !state.files.length; }
 }
 document.getElementById("save-session").addEventListener("click", e => saveSession(e.currentTarget));
+
+// "Save as page": one .html file holding this page and the session, which opens straight onto
+// the saved data and views, in any browser and offline. The session sits in a JSON script block
+// (inert data), read at start-up in place of the example data.
+const LIVE_URL = "https://leacavalli.github.io/SeroGlance/";
+async function buildStandalonePage() {
+  const session = await buildSessionFile();
+  const doc = new DOMParser().parseFromString("<!DOCTYPE html>" + PAGE_SOURCE, "text/html");
+  doc.querySelectorAll("script:not([data-sg])").forEach(el => el.remove());   // anything a host added
+  doc.querySelectorAll("#sg-session").forEach(el => el.remove());             // an older snapshot's data
+  doc.documentElement.removeAttribute("data-theme");
+  const block = doc.createElement("script");
+  block.type = "application/json"; block.id = "sg-session"; block.setAttribute("data-sg", "session");
+  block.textContent = session.replace(/</g, "\\u003c");
+  const main = doc.querySelector('script[data-sg="main"]');
+  main.parentNode.insertBefore(block, main);
+  doc.title = `seroGlance snapshot ${isoDay(new Date())}`;
+  return "<!DOCTYPE html>\n" + doc.documentElement.outerHTML + "\n";
+}
+function isoDay(d) { const pad = n => String(n).padStart(2, "0"); return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`; }
+async function savePage(btn) {
+  if (!state.files.length) return;
+  const label = btn.querySelector("span"), old = label.textContent;
+  btn.disabled = true; label.textContent = "Saving…";
+  try {
+    const html = await buildStandalonePage();
+    const filename = `seroglance_snapshot_${isoDay(new Date())}.html`;
+    await saveFile(filename, new Blob([html], { type: "text/html" }), "text/html");
+    const mb = html.length / 1048576;
+    showToast(`Page saved as ${filename} (${mb < 0.1 ? "<0.1" : mb.toFixed(1)} MB). Anyone can open it in a web browser, offline too, to see these data and views without loading any files. It contains your data, so share it only with people allowed to see it.`);
+  } catch (e) {
+    console.error(e);
+    showToast("The page could not be saved.");
+  } finally { label.textContent = old; btn.disabled = !state.files.length; }
+}
+document.getElementById("save-page").addEventListener("click", e => savePage(e.currentTarget));
 document.getElementById("toast").addEventListener("click", e => { e.currentTarget.hidden = true; });
 
 /* ------------------------------------------------------------- metadata */
@@ -2440,7 +2491,9 @@ const ABOUT_HTML = `
 </section>
 <section>
   <h3>Saving and sharing a session</h3>
-  <p>The green <b>Save session</b> button (bottom right) saves the loaded data, the metadata and the settings of every view (selected antigens, groupings, filters, titles…) to one <code>.json</code> file. Drop that file onto seroGlance, here or on anyone's computer, to reopen everything as it was. The file contains your data, so share it only with people allowed to see it.</p>
+  <p>The green <b>Save session</b> button (bottom right) saves the loaded data, the metadata and the settings of every view (selected antigens, groupings, filters, titles…) to one <code>.json</code> file. Drop that file onto seroGlance, here or on anyone's computer, to reopen everything as it was, in the latest version of seroGlance.</p>
+  <p><b>Save as page</b>, next to it, saves the same data and settings inside a copy of seroGlance, as one <code>.html</code> file. Anyone can open it in a web browser, offline too, and see your data and views straight away, without loading any files. It is a snapshot of seroGlance as it is today, so it won't pick up later changes; use a session file to keep working.</p>
+  <p>Both files contain your data, so share them only with people allowed to see them.</p>
 </section>
 <section>
   <h3>Your data stays on your computer</h3>
@@ -3945,6 +3998,7 @@ function syncControls() {
   document.getElementById("example").hidden = state.isExample || state.files.length > 0;
   document.getElementById("clear").disabled = !state.files.length;
   document.getElementById("save-session").disabled = !state.files.length;
+  document.getElementById("save-page").disabled = !state.files.length;
   for (const t of ["dist", "corr", "heat", "box"]) {
     document.getElementById("tab-" + t).setAttribute("aria-selected", String(state.tab === t));
     document.getElementById("view-" + t).hidden = state.tab !== t;
@@ -4157,11 +4211,35 @@ try {
   }
 } catch (e) { /* storage unavailable */ }
 state.tab = tabFromHash();
-makeExample();
-refresh();
-if (state.tab === "corr") drawCorr();
-if (state.tab === "heat") renderHeat();
-if (state.tab === "box") renderBox();
+const embedded = document.getElementById("sg-session");
+if (embedded) openEmbedded(embedded.textContent);
+else {
+  makeExample();
+  refresh();
+  if (state.tab === "corr") drawCorr();
+  if (state.tab === "heat") renderHeat();
+  if (state.tab === "box") renderBox();
+}
+// a page saved with "Save as page": its session is built in
+async function openEmbedded(text) {
+  refresh();
+  document.getElementById("drop-title").textContent = "Opening the data saved in this page…";
+  try {
+    const savedAt = new Date(JSON.parse(text).savedAt);
+    const tab = await restoreSession(text, "This page");
+    const n = document.createElement("span");
+    const a = document.createElement("a"); a.href = LIVE_URL; a.textContent = "the online version"; a.target = "_blank"; a.rel = "noopener";
+    n.append(`This page is a seroGlance snapshot${isNaN(savedAt) ? "" : `, saved on ${savedAt.toLocaleString()}`}: the data${state.meta ? ", metadata" : ""} and settings are built in, so it opens anywhere, offline too. Drop other files to replace them, or use `, a, " for the latest seroGlance.");
+    state.notices = [n];
+    refresh();
+    setTab(tab);
+  } catch (e) {
+    console.error(e);
+    makeExample();
+    state.notices.push(`The data saved in this page could not be opened (${e && e.message ? e.message : "unknown error"}).`);
+    refresh();
+  }
+}
 })();
 </script>
 </body>

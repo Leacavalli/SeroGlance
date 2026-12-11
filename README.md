@@ -22,7 +22,14 @@ If you load raw SerolyzeR outputs instead, be aware that every plot, correlation
 
 ## Saving and sharing a session
 
-The green **Save session** button at the bottom right saves the loaded data, the metadata and the settings of every view (value type and scale, selected antigens, groupings, filters, titles, heatmap colour scale…) to one compressed `.json` file, `seroglance_session_<date>.json`. Drop that file onto seroGlance, or pick it with *Choose files*, to reopen everything as it was, on any computer. The file contains your data, so share it only with people allowed to see it.
+Two buttons at the bottom right save what you have loaded and how you have set up each view (value type and scale, selected antigens, groupings, filters, titles, heatmap colour scale…):
+
+| Button | Saves | Use it to |
+|---|---|---|
+| **Save session** | `seroglance_session_<date>.json`: the data, metadata and settings, compressed | Keep working: drop the file onto seroGlance, or pick it with *Choose files*, to reopen everything as it was, in the latest version of seroGlance. |
+| **Save as page** | `seroglance_snapshot_<date>.html`: a copy of seroGlance with the same session built in | Share a snapshot: anyone can open it in a web browser, offline too, and see the data and views straight away, without loading any files. It stays as seroGlance was on the day it was saved. |
+
+A session file is inert data, while a saved page is a program, so some email systems block `.html` attachments; share pages through a shared drive if needed. Both files contain your data, so share them only with people allowed to see them.
 
 ## Your data stays on your computer
 
